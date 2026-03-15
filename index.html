@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FireGuard Pro - Brand sikkerhedskonsulenter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #dc2626;
+      --primary-dark: #b91c1c;
+      --primary-light: #fef2f2;
+      --dark: #1c1917;
+      --light: #fafaf9;
+      --gray: #78716c;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--dark);
+      background: var(--light);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      z-index: 100;
+      border-bottom: 1px solid #e7e5e4;
+    }
+    
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--dark);
+    }
+    
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary), #f97316);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .logo-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: white;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    
+    .cta-button {
+      background: var(--primary);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    
+    .cta-button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(220,38,38,0.3);
+    }
+    
+    /* Hero */
+    .hero {
+      padding: 180px 0 120px;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(ellipse at 20% 50%, rgba(220,38,38,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(249,115,22,0.1) 0%, transparent 40%);
+    }
+    
+    .hero-content {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      line-height: 1.1;
+      color: white;
+      margin-bottom: 24px;
+    }
+    
+    .hero h1 span {
+      color: #f97316;
+    }
+    
+    .hero p {
+      font-size: 18px;
+      color: #a8a29e;
+      margin-bottom: 32px;
+      max-width: 480px;
+    }
+    
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 48px;
+    }
+    
+    .stat {
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: 40px;
+      font-weight: 700;
+      color: #f97316;
+    }
+    
+    .stat-label {
+      font-size: 14px;
+      color: #a8a29e;
+    }
+    
+    .hero-card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+    }
+    
+    .hero-card h3 {
+      font-size: 18px;
+      margin-bottom: 24px;
+      color: var(--dark);
+    }
+    
+    .cert-badge {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: var(--primary-light);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    
+    .cert-badge svg {
+      width: 40px;
+      height: 40px;
+      fill: var(--primary);
+    }
+    
+    .cert-badge span {
+      font-weight: 600;
+      color: var(--dark);
+    }
+    
+    .cert-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--gray);
+    }
+    
+    .cert-item svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--primary);
+    }
+    
+    /* Services */
+    .services {
+      padding: 100px 0;
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      margin-bottom: 16px;
+    }
+    
+    .section-header p {
+      color: var(--gray);
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    
+    .service-card {
+      background: white;
+      border-radius: 20px;
+      padding: 36px;
+      border: 1px solid #e7e5e4;
+      transition: all 0.3s;
+    }
+    
+    .service-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.1);
+    }
+    
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--primary-light), #fff7ed);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    
+    .service-icon svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--primary);
+    }
+    
+    .service-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+    
+    .service-card p {
+      color: var(--gray);
+      font-size: 15px;
+    }
+    
+    /* Why Choose */
+    .why {
+      padding: 100px 0;
+      background: var(--dark);
+      color: white;
+    }
+    
+    .why h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    
+    .why-item {
+      text-align: center;
+    }
+    
+    .why-icon {
+      width: 72px;
+      height: 72px;
+      background: rgba(249,115,22,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    
+    .why-icon svg {
+      width: 32px;
+      height: 32px;
+      fill: #f97316;
+    }
+    
+    .why-item h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    
+    .why-item p {
+      color: #a8a29e;
+      font-size: 14px;
+    }
+    
+    /* CTA */
+    .cta {
+      padding: 100px 0;
+      text-align: center;
+    }
+    
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      margin-bottom: 16px;
+    }
+    
+    .cta p {
+      color: var(--gray);
+      font-size: 18px;
+      margin-bottom: 32px;
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 60px 0 30px;
+    }
+    
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 40px;
+    }
+    
+    .footer-brand p {
+      color: #a8a29e;
+      margin-top: 16px;
+    }
+    
+    .footer h4 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #a8a29e;
+      margin-bottom: 20px;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: #d6d3d1;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    
+    .footer-links a:hover {
+      color: white;
+    }
+    
+    .footer-bottom {
+      padding-top: 30px;
+      border-top: 1px solid #292524;
+      text-align: center;
+      color: #78716c;
+      font-size: 14px;
+    }
+    
+    @media (max-width: 900px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L4 7v10l8 5 8-5V7l-8-5zm0 2.18l6 3.75v7.14l-6 3.75-6-3.75V7.93l6-3.75z"/></svg>
+          </div>
+          FireGuard Pro
+        </div>
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Hvorfor os</a></li>
+          <li><a href="#contact">Kontakt</a></li>
+        </ul>
+        <a href="#contact" class="cta-button">Gratis vurdering</a>
+      </nav>
+    </div>
+  </header>
+  
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div>
+          <h1>Professionel <span>Brand</span> sikkerhed til din virksomhed</h1>
+          <p>Vi hjælper jer med at overholde alle brandforskrifter, beskytte jeres medarbejdere og minimere risikoen for brandrelaterede skader.</p>
+          <a href="#contact" class="cta-button">Bestil gratis vurdering</a>
+          
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-value">500+</div>
+              <div class="stat-label">Virksomheder</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">98%</div>
+              <div class="stat-label">Godkendelser</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">24/7</div>
+              <div class="stat-label">Beredskab</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="hero-card">
+          <h3>Certificeringer & Godkendelser</h3>
+          <div class="cert-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            <span>DK-Brand Godkendt</span>
+          </div>
+          <div class="cert-list">
+            <div class="cert-item">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              BR18 Certificering
+            </div>
+            <div class="cert-item">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              ISO 45001
+            </div>
+            <div class="cert-item">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              DBI Godkendt
+            </div>
+            <div class="cert-item">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              EU Certificeret
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>Vores ydelser</h2>
+        <p>Omfattende brand sikkerhedsløsninger tilpasset jeres behov.</p>
+      </div>
+      
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h.71C7.37 7.69 9.48 6 12 6c3.04 0 5.5 2.46 5.5 5.5v.5H19c1.66 0 3 1.34 3 3s-1.34 3-3 3z"/></svg>
+          </div>
+          <h3>Brandtilsyn & audit</h3>
+          <p>Regelmæssige inspektioner og audits af jeres brand sikkerhedssystemer og procedurer.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </div>
+          <h3>Risikovurdering</h3>
+          <p>Omfattende risikoanalyser identificerer potentielle brandfarer før de bliver problemer.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+          </div>
+          <h3>Personaleuddannelse</h3>
+          <p>Træning i brandforebyggelse, evakuering og brug af brandslukningsudstyr.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M17.66 8L12 2.35 6.34 8C4.78 9.56 4 11.64 4 13.64s.78 4.11 2.34 5.67 3.61 2.35 5.66 2.35 4.1-.79 5.66-2.35S20 15.64 20 13.64 19.22 9.56 17.66 8zM6 14c.01-2 .62-3.27 1.76-4.4L12 5.27l4.24 4.38C17.38 10.77 17.99 12 18 14H6z"/></svg>
+          </div>
+          <h3>Brandplanløsning</h3>
+          <p>Udarbejdelse af specifikke brand og evakueringsplaner tilpasset jeres bygning.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          </div>
+          <h3>Tilstandsvurdering</h3>
+          <p>Professionel vurdering af eksisterende brandinstallationer og deres effektivitet.</p>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <h3>Certificering</h3>
+          <p>Help med at opnå og vedligeholde de nødvendige brand certifikater og godkendelser.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="why" id="why">
+    <div class="container">
+      <h2>Hvorfor vælge FireGuard Pro?</h2>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+          </div>
+          <h3>Erfarne eksperter</h3>
+          <p>Over 20 års erfaring i brand sikkerhed</p>
+        </div>
+        
+        <div class="why-item">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          </div>
+          <h3>Hurtig respons</h3>
+          <p>Samdag responstid på alle henvendelser</p>
+        </div>
+        
+        <div class="why-item">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <h3>Garanteret kvalitet</h3>
+          <p>Vi står inde for vores arbejde</p>
+        </div>
+        
+        <div class="why-item">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+          </div>
+          <h3>Konkrete priser</h3>
+          <p>Gennemsigtige priser uden skjulte gebyrer</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="cta" id="contact">
+    <div class="container">
+      <h2>Beskyt din virksomhed i dag</h2>
+      <p>Kontakt os for en gratis vurdering af jeres brand sikkerhed.</p>
+      <a href="mailto:kontakt@fireguardpro.dk" class="cta-button">Kontakt os nu</a>
+    </div>
+  </section>
+  
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="logo" style="color: white;">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2L4 7v10l8 5 8-5V7l-8-5zm0 2.18l6 3.75v7.14l-6 3.75-6-3.75V7.93l6-3.75z"/></svg>
+            </div>
+            FireGuard Pro
+          </div>
+          <p>Din pålidelige partner inden for brand sikkerhed og forebyggelse siden 2003.</p>
+        </div>
+        
+        <div>
+          <h4>Ydelser</h4>
+          <ul class="footer-links">
+            <li><a href="#">Brandtilsyn</a></li>
+            <li><a href="#">Risikovurdering</a></li>
+            <li><a href="#">Uddannelse</a></li>
+            <li><a href="#">Certificering</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4>Virksomhed</h4>
+          <ul class="footer-links">
+            <li><a href="#">Om os</a></li>
+            <li><a href="#">Referencer</a></li>
+            <li><a href="#">Karriere</a></li>
+            <li><a href="#">Kontakt</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4>Kontakt</h4>
+          <ul class="footer-links">
+            <li>+45 12 34 56 78</li>
+            <li>kontakt@fireguardpro.dk</li>
+            <li>Copenhagen, Danmark</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        &copy; 2026 FireGuard Pro. Alle rettigheder forbeholdes.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
